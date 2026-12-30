@@ -1,0 +1,370 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Gratitude">
+<meta name="theme-color" id="bar" content="#f3f8f5">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<title>Gratitude</title>
+<style>
+  :root{
+    --card:#fff;--text:#1d2b2a;--muted:#55656a;--off:#dbe1e0;--err:#a52a17;
+    --chip:rgba(255,255,255,.55);--chip-line:rgba(40,40,60,.13);
+    --round:ui-rounded,"SF Pro Rounded",system-ui,-apple-system,sans-serif
+  }
+  .dark{
+    --card:#1d2130;--text:#f1eff6;--muted:#b6b3c6;--off:#383c50;--err:#ffb3a3;
+    --chip:rgba(255,255,255,.1);--chip-line:rgba(255,255,255,.14)
+  }
+  /* The five skies. The .dark ones are for a phone set to dark mode. */
+  [data-sky=dawn]{--bg:#faf6f8;--accent:#a03c66;--on-accent:#fff;--sky:linear-gradient(172deg,#dde4fb 0%,#f8e0ea 52%,#ffe8cc 100%)}
+  [data-sky=day]{--bg:#f3f8f5;--accent:#1d6b54;--on-accent:#fff;--sky:linear-gradient(172deg,#d3ebf0 0%,#dff2e8 55%,#f5f1d9 100%)}
+  [data-sky=sunset]{--bg:#fdf5f0;--accent:#8a3018;--on-accent:#fff;--muted:#594a50;--err:#8c1d18;--sky:linear-gradient(172deg,#ffdfae 0%,#ffc5a6 50%,#efb6c8 100%)}
+  [data-sky=dawn].dark{--bg:#15151f;--accent:#f7afc4;--muted:#cbc6d8;--on-accent:#3a1526;--sky:linear-gradient(172deg,#23284a 0%,#46304f 55%,#6a4142 100%)}
+  [data-sky=day].dark{--bg:#101a17;--card:#192622;--accent:#7fd0b0;--on-accent:#10201a;--sky:linear-gradient(172deg,#143a42 0%,#1c443a 55%,#3f4030 100%)}
+  [data-sky=sunset].dark{--bg:#1a1316;--card:#281d21;--accent:#ffb285;--on-accent:#3b1a0c;--muted:#dccaca;--err:#ffb3a3;--sky:linear-gradient(172deg,#5a3620 0%,#6b3432 50%,#552c4a 100%)}
+  [data-sky=twilight]{--bg:#171629;--card:#221f38;--accent:#ffb9a1;--on-accent:#3a1a2c;--muted:#e2d7e8;--err:#ffcabf;--sky:linear-gradient(174deg,#262a5e 0%,#54356c 52%,#80405e 100%)}
+  [data-sky=night]{--bg:#0d1020;--card:#181c31;--accent:#c0b8ff;--on-accent:#1a1840;--muted:#b9b8d0;--sky:
+    radial-gradient(circle at 88% 5%,#fff9 0 1px,#0000 1.6px),radial-gradient(circle at 62% 3%,#fff7 0 .8px,#0000 1.4px),
+    radial-gradient(circle at 73% 9%,#fff5 0 .8px,#0000 1.4px),radial-gradient(circle at 95% 34%,#fff8 0 .9px,#0000 1.5px),
+    radial-gradient(circle at 81% 31%,#fff5 0 .8px,#0000 1.4px),radial-gradient(circle at 52% 30%,#fff6 0 .8px,#0000 1.4px),
+    radial-gradient(circle at 96% 60%,#fff6 0 1px,#0000 1.6px),linear-gradient(174deg,#10173a 0%,#1f2050 50%,#4a3163 100%)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  [hidden]{display:none!important}
+  body{margin:0 auto;max-width:560px;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,system-ui,sans-serif;
+       padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 24px)}
+  .top{display:flex;justify-content:space-between;align-items:center;margin:2px 2px 12px}
+  #date{min-height:44px;margin:-8px 0;font:650 17px/1.2 var(--round)}
+  button{font:inherit;color:inherit;border:0;background:none;padding:0;touch-action:manipulation}
+  button:focus-visible,textarea:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  #gear{width:44px;height:44px;margin:-8px -8px -8px 0;color:var(--muted);font-size:22px}
+  .hero{background:var(--sky);border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,60,45,.08)}
+  .q{display:block;margin:20px 0 8px;font:600 17px/1.3 var(--round);text-wrap:balance}
+  .q:first-child{margin-top:0}
+  svg.face{display:block;fill:none;stroke:var(--accent);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .face .eye,.face .solid{fill:var(--accent)}
+  .face .eye{stroke:none}
+  .on .face .head,.big .face .head{fill:var(--accent)}
+  .on .face,.big .face{stroke:var(--on-accent)}
+  .on .face .head,.big .face .head{stroke:var(--accent)}
+  .on .face .eye,.on .face .solid,.big .face .eye,.big .face .solid{fill:var(--on-accent)}
+  #scores{display:grid;grid-template-columns:repeat(5,1fr);margin:0 -6px}
+  #scores button{padding:6px 0;font-size:13px;color:var(--muted)}
+  #scores .face{width:44px;height:44px;margin:0 auto 5px;transition:transform .15s}
+  #scores .on{color:var(--text);font-weight:650}
+  #scores .on .face{transform:scale(1.1)}
+  #habits{display:flex;flex-wrap:wrap;gap:8px}
+  #habits button{min-height:44px;padding:0 15px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-line);font-size:15px}
+  #habits .on{background:var(--accent);color:var(--on-accent);border-color:transparent;font-weight:600}
+  textarea,input{display:block;width:100%;font:inherit;color:var(--text);background:var(--chip);border:1px solid var(--chip-line);border-radius:14px;padding:12px 14px;resize:none;overflow:hidden}
+  textarea::placeholder{color:var(--muted);opacity:1}
+  #text{min-height:84px}#reflect{min-height:48px}
+  .main{width:100%;min-height:52px;margin-top:18px;border-radius:14px;background:var(--accent);color:var(--on-accent);font:650 17px var(--round)}
+  .main:disabled{opacity:.45}
+  .msg{margin:10px 0 0;font-size:14px;color:var(--muted)}
+  .msg:empty{display:none}
+  .msg.err{color:var(--err)}
+  .big{display:flex;align-items:center;gap:14px}
+  .big .face{width:60px;height:60px;flex:none}
+  .big p{margin:0;font:700 26px/1.15 var(--round);letter-spacing:-.01em}
+  .big small{display:block;margin-top:3px;font:400 14px/1.35 -apple-system,system-ui,sans-serif;letter-spacing:0;color:var(--muted)}
+  ul{list-style:none;margin:0;padding:0}
+  li{padding:5px 0;overflow-wrap:anywhere}
+  #done ul{margin-top:12px}
+  .link{min-height:44px;margin:4px 0 -10px;color:var(--accent);font-weight:600;font-size:15px}
+  .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,60,45,.08)}
+  h2{margin:0 0 10px;color:var(--muted);font-size:15px;font-weight:600}
+  .g14{display:grid;grid-template-columns:repeat(14,1fr);justify-items:center}
+  #bars{height:72px;align-items:end}
+  #bars i{width:9px;height:3px;border-radius:5px;background:var(--off)}
+  #bars i.on,.dots i.on{background:var(--accent)}
+  .ends,.name,footer{display:flex;justify-content:space-between;gap:12px}
+  .ends{margin:7px 0 0;font-size:12px;color:var(--muted)}
+  .name{margin:14px 0 7px;font-size:14px}
+  .name span{color:var(--muted)}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--off)}
+  footer{padding:6px 4px;font-size:14px;color:var(--muted)}
+  a{color:var(--accent);font-weight:600;text-decoration:none}
+  dialog{width:min(92vw,420px);padding:20px;border:0;border-radius:20px;background:var(--card);color:var(--text)}
+  dialog::backdrop{background:rgba(10,30,24,.5)}
+  dialog label{display:block;margin:14px 0 5px;font-size:14px;color:var(--muted)}
+  dialog input{background:var(--bg)}
+  dialog h2{color:var(--text);font:650 19px var(--round)}
+  @media (prefers-reduced-motion: reduce){#scores .face{transition:none}}
+</style>
+</head>
+<body>
+<header class="top"><button id="date"></button><button id="gear" aria-label="Settings">⚙︎</button></header>
+
+<section class="hero" id="done" hidden>
+  <div class="big"><span id="doneFace"></span><p><span id="doneWord"></span><small id="doneDid"></small></p></div>
+  <ul id="doneItems"></ul>
+  <button class="link" id="more">Add or change</button>
+  <p class="msg" id="doneMsg" role="status"></p>
+</section>
+
+<form class="hero" id="entry">
+  <span class="q" id="qs">How was your day?</span>
+  <div id="scores" role="group" aria-labelledby="qs"></div>
+  <span class="q" id="qh">Today I…</span>
+  <div id="habits" role="group" aria-labelledby="qh"></div>
+  <label class="q" for="text" id="q1"></label>
+  <textarea id="text" rows="3" placeholder="One thing per line"></textarea>
+  <label class="q" for="reflect" id="q2"></label>
+  <textarea id="reflect" rows="1" placeholder="Optional"></textarea>
+  <button class="main" id="save">Save</button>
+  <p class="msg" id="msg" role="status"></p>
+</form>
+
+<section class="card" id="weeks" hidden>
+  <h2>Last two weeks</h2>
+  <div class="g14" id="bars" role="img"></div>
+  <p class="ends"><span>13 days ago</span><span>Today</span></p>
+  <div id="rows"></div>
+</section>
+<section class="card" id="past" hidden><h2 id="pastDay"></h2><ul id="pastItems"></ul></section>
+<footer id="foot" hidden><span id="count"></span><a id="doc" target="_blank" rel="noopener">Open the Google Doc</a></footer>
+
+<dialog id="settings"><form method="dialog" id="setForm">
+  <h2>Connect your journal</h2>
+  <label for="sUrl">Apps Script link (ends in /exec)</label>
+  <input id="sUrl" type="url" autocomplete="off">
+  <label for="sKey">Your secret phrase</label>
+  <input id="sKey" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+  <p class="msg err" id="setMsg" role="alert"></p>
+  <button class="main">Connect</button>
+</form></dialog>
+
+<script>
+// ---------- change these any time ----------
+const PROMPT = 'What are you grateful for today?';
+const HABITS = ['Moved my body', 'Did something creative', 'Took a deep breath'];   // no commas inside one
+const REFLECTIONS = [
+  'What made you laugh or smile today?',
+  'What was hard today, and what helped?',
+  'What did you see, hear or smell today that you want to remember?',
+  'Who would you like to thank, and for what?',
+  'What can you set down for tonight?',
+  'What did you learn or notice today?',
+  'When did you feel most at ease today?',
+  'What are you looking forward to?',
+  'What took effort today, even if no one saw it?',
+  'What did you enjoy outside today?',
+  'When did you feel close to someone today?',
+  'What do you want more of tomorrow?'
+];
+// Roughly where you are, so the colors follow the real sunset. This is the
+// Massachusetts coast. A whole number is close enough.
+const LATITUDE = 42, LONGITUDE = -70;
+const TWILIGHT_UNTIL = 21;   // keep the twilight colors until at least 9 p.m.
+// -------------------------------------------
+
+const WORDS = ['Rough', 'Meh', 'Okay', 'Good', 'Great'];
+const MOUTHS = ['M10.5 23Q16 16 21.5 23', 'M11 22Q16 18.5 21 22', 'M11 20.5H21', 'M11 19.5Q16 24 21 19.5', 'M10 18.5H22Q21 25 16 25Q11 25 10 18.5Z'];
+const $ = id => document.getElementById(id);
+const store = {
+  get(k, d) { try { const v = localStorage.getItem('grat_' + k); return v ? JSON.parse(v) : d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem('grat_' + k, JSON.stringify(v)); } catch {} }
+};
+const face = i => `<svg class="face" viewBox="0 0 32 32" aria-hidden="true"><circle class="head" cx="16" cy="16" r="14"/><circle class="eye" cx="11.5" cy="13" r="1.6"/><circle class="eye" cx="20.5" cy="13" r="1.6"/><path${i === 4 ? ' class="solid"' : ''} d="${MOUTHS[i]}"/></svg>`;
+const journalDate = () => new Date(Date.now() - 4 * 36e5);   // before 4 a.m. is still last night
+const dayName = () => journalDate().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' });
+const plural = n => n + (n === 1 ? ' day' : ' days');
+
+// ---------- the sky ----------
+const SKIES = ['dawn', 'day', 'sunset', 'twilight', 'night'];
+const phoneDark = matchMedia('(prefers-color-scheme: dark)');
+let peek = null;   // tapping the date previews the next sky
+
+function skyNow(ms) {
+  const rad = Math.PI / 180, sin = x => Math.sin(x * rad), cos = x => Math.cos(x * rad);
+  const d = ms / 864e5 - 10957.5;                       // days since noon on Jan 1, 2000
+  const g = 357.529 + 0.98560028 * d, L = 280.459 + 0.98564736 * d + 1.915 * sin(g) + 0.02 * sin(2 * g);
+  const dec = Math.asin(sin(23.44) * sin(L)) / rad, ra = Math.atan2(cos(23.44) * sin(L), cos(L)) / rad;
+  let h = (280.46062 + 360.98564737 * d + LONGITUDE - ra) % 360;
+  h = (h + 540) % 360 - 180;                            // below 0 is morning
+  const up = Math.asin(sin(LATITUDE) * sin(dec) + cos(LATITUDE) * cos(dec) * cos(h)) / rad;   // sun's height in degrees
+  const hour = new Date(ms).getHours();
+  if (h < 0 && hour < 12) return up > 7 ? 'day' : up > -9 ? 'dawn' : 'night';
+  return up > 7 ? 'day' : up > -2 ? 'sunset' : up > -13 || (hour >= 12 && hour < TWILIGHT_UNTIL) ? 'twilight' : 'night';
+}
+function paintSky() {
+  const sky = peek || skyNow(Date.now()), root = document.documentElement;
+  const dark = phoneDark.matches || sky === 'twilight' || sky === 'night';
+  root.dataset.sky = sky;
+  root.classList.toggle('dark', dark);
+  root.style.colorScheme = dark ? 'dark' : 'light';
+  $('bar').content = getComputedStyle(root).getPropertyValue('--bg').trim();
+}
+$('date').onclick = () => { peek = SKIES[(SKIES.indexOf(document.documentElement.dataset.sky) + 1) % 5]; paintSky(); };
+phoneDark.addEventListener('change', paintSky);
+setInterval(paintSky, 60000);
+paintSky();
+
+let data = store.get('data', null);       // last reply from the script
+let draft = null;                         // what you've entered but not saved
+let editing = false, saving = false;
+
+function newDraft() { return { day: dayName(), score: 0, did: null, text: '', reflection: '', question: '', id: '' }; }
+function dirty() { return !!(draft.score || draft.did || draft.text.trim() || draft.reflection.trim()); }
+function keep() { draft.id = ''; store.set('draft', draft); paint(); }
+function today() { return data && data.today === dayName() ? data : { score: 0, did: [], items: [] }; }
+
+function fill(ul, items) {
+  ul.replaceChildren(...items.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
+}
+function say(text, err) {
+  ['msg', 'doneMsg'].forEach(id => { $(id).textContent = text; $(id).classList.toggle('err', !!err); });
+}
+function grow() {
+  ['text', 'reflect'].forEach(id => { $(id).style.height = 'auto'; if ($(id).scrollHeight) $(id).style.height = $(id).scrollHeight + 2 + 'px'; });
+}
+
+function paint() {
+  const t = today(), score = draft.score || t.score, did = draft.did || t.did;
+  const mark = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
+  [...$('scores').children].forEach((b, i) => mark(b, i + 1 === score));
+  [...$('habits').children].forEach((b, i) => mark(b, did.includes(HABITS[i])));
+  $('save').disabled = saving || !dirty();
+}
+
+function render() {
+  const t = today(), logged = !!(t.score || t.did.length || t.items.length) && !editing && !dirty();
+  $('date').textContent = journalDate().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
+  $('done').hidden = !logged;
+  $('entry').hidden = logged;
+  $('q1').textContent = PROMPT;
+  const d = journalDate(), n = Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
+  $('q2').textContent = draft.question || REFLECTIONS[n % REFLECTIONS.length];
+  if (logged) {
+    $('doneFace').innerHTML = t.score ? face(t.score - 1) : '';
+    $('doneWord').textContent = t.score ? WORDS[t.score - 1] : 'Today';
+    $('doneDid').textContent = t.did.join(' · ');
+    fill($('doneItems'), t.items);
+  }
+  paint();
+  grow();
+  if (!data) return;
+  const cur = data.today === dayName();
+  $('weeks').hidden = !cur || data.recent.filter(r => r.score || r.did.length).length < 2;
+  $('bars').replaceChildren(...data.recent.map(r => {
+    const i = document.createElement('i');
+    if (r.score) { i.className = 'on'; i.style.height = r.score * 20 + '%'; }
+    return i;
+  }));
+  $('bars').setAttribute('aria-label', 'Day scores, oldest first: ' + data.recent.map(r => r.score || 'none').join(', '));
+  $('rows').replaceChildren(...HABITS.flatMap(h => {
+    const name = document.createElement('p'), sum = document.createElement('span'), dots = document.createElement('div');
+    const hits = data.recent.map(r => r.did.includes(h));
+    name.className = 'name'; name.textContent = h;
+    sum.textContent = plural(hits.filter(Boolean).length);
+    name.append(sum);
+    dots.className = 'g14 dots';
+    dots.append(...hits.map(on => { const i = document.createElement('i'); if (on) i.className = 'on'; return i; }));
+    return [name, dots];
+  }));
+  $('past').hidden = !data.past;
+  if (data.past) { $('pastDay').textContent = 'From ' + data.past.day; fill($('pastItems'), data.past.items); }
+  $('foot').hidden = false;
+  $('count').textContent = plural(data.count) + ' so far';
+  if (/^https:\/\/docs\.google\.com\//.test(data.url)) $('doc').href = data.url;
+}
+
+const REASONS = {
+  'wrong-secret': 'The secret phrase doesn’t match the one in the script. Check it in Settings (⚙︎).',
+  'set-secret': 'The script still needs its secret phrase: 12 or more characters, then deploy a new version.'
+};
+async function call(body) {
+  const cfg = store.get('cfg', {});
+  let j;
+  try {
+    const res = await fetch(cfg.url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ secret: cfg.key, ...body }) });
+    j = await res.json();
+  } catch { throw new Error('Couldn’t reach your journal. Check your signal, and that the script’s access is set to Anyone.'); }
+  if (!j.ok) throw new Error(REASONS[j.error] || j.error || 'Something went wrong.');
+  data = j;
+  store.set('data', data);
+}
+
+async function load() {
+  const cfg = store.get('cfg', {});
+  if (!cfg.url || !cfg.key) { openSettings(); return; }
+  if (saving) return;
+  try { await call({ action: 'load' }); if (!saving) { say(''); render(); } }
+  catch (e) { if (!saving) say(e.message, true); }
+}
+
+$('entry').addEventListener('submit', async e => {
+  e.preventDefault();
+  if (saving || !dirty()) return;
+  if (!draft.id) { draft.id = Date.now() + '-' + Math.random().toString(36).slice(2); draft.question = $('q2').textContent; store.set('draft', draft); }
+  saving = true;
+  document.activeElement.blur();
+  const parts = $('entry').querySelectorAll('button,textarea');
+  parts.forEach(x => x.disabled = true);
+  $('save').textContent = 'Saving…'; say('');
+  try {
+    await call({ action: 'save', id: draft.id, score: draft.score, did: draft.did, text: draft.text, reflection: draft.reflection, question: draft.question });
+    draft = newDraft(); store.set('draft', draft);
+    $('text').value = $('reflect').value = '';
+    editing = false;
+    say('Saved to your Google Doc.');
+    scrollTo({ top: 0 });
+  } catch (err) { say('Not saved yet. ' + err.message + ' Your entry is kept on this phone.', true); }
+  saving = false;
+  parts.forEach(x => x.disabled = false);
+  $('save').textContent = 'Save';
+  render();
+});
+
+function openSettings() {
+  const c = store.get('cfg', {});
+  $('sUrl').value = c.url || ''; $('sKey').value = c.key || ''; $('setMsg').textContent = '';
+  if (!$('settings').open) $('settings').showModal();
+}
+$('gear').onclick = openSettings;
+$('setForm').addEventListener('submit', e => {
+  const url = $('sUrl').value.trim(), key = $('sKey').value.trim();
+  if (!/^https:\/\/script\.google\.com\/\S+\/exec$/.test(url) || !key) {
+    e.preventDefault();
+    $('setMsg').textContent = key ? 'The link should start with https://script.google.com and end in /exec.' : 'Add your secret phrase.';
+    return;
+  }
+  store.set('cfg', { url, key });
+  say('Connecting…');
+  load();
+});
+
+$('more').onclick = () => { editing = true; say(''); render(); };
+$('text').oninput = () => { draft.text = $('text').value; keep(); grow(); };
+$('reflect').oninput = () => { draft.reflection = $('reflect').value; draft.question = $('q2').textContent; keep(); grow(); };
+WORDS.forEach((w, i) => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.innerHTML = face(i); b.append(w);
+  b.onclick = () => { draft.score = i + 1; keep(); };
+  $('scores').append(b);
+});
+HABITS.forEach(h => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.textContent = h;
+  b.onclick = () => { const d = draft.did || today().did; draft.did = d.includes(h) ? d.filter(x => x !== h) : [...d, h]; keep(); };
+  $('habits').append(b);
+});
+
+// Unsaved writing carries over to a new day. An unsaved score or ticks don't.
+function start() {
+  draft = draft || store.get('draft', null) || newDraft();
+  if (draft.day !== dayName()) { draft = { ...draft, day: dayName(), score: 0, did: null, id: '' }; editing = false; store.set('draft', draft); }
+  $('text').value = draft.text; $('reflect').value = draft.reflection;
+  render(); load();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) return; peek = null; paintSky(); if (!saving) start(); });
+start();
+</script>
+</body>
+</html>

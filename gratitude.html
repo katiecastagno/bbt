@@ -78,6 +78,7 @@
   li{padding:5px 0;overflow-wrap:anywhere}
   #done ul{margin-top:12px}
   .link{min-height:44px;margin:4px 0 -10px;color:var(--accent);font-weight:600;font-size:15px}
+  #cancel{display:block;margin:6px auto -8px;padding:0 16px}
   .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,60,45,.08)}
   h2{margin:0 0 10px;color:var(--muted);font-size:15px;font-weight:600}
   .g14{display:grid;grid-template-columns:repeat(14,1fr);justify-items:center}
@@ -119,6 +120,7 @@
   <label class="q" for="reflect" id="q2"></label>
   <textarea id="reflect" rows="1" placeholder="Optional"></textarea>
   <button class="main" id="save">Save</button>
+  <button class="link" type="button" id="cancel" hidden>Cancel</button>
   <p class="msg" id="msg" role="status"></p>
 </form>
 
@@ -211,8 +213,13 @@ let data = store.get('data', null);       // last reply from the script
 let draft = null;                         // what you've entered but not saved
 let editing = false, saving = false;
 
-function newDraft() { return { day: dayName(), score: 0, did: null, text: '', reflection: '', question: '', id: '' }; }
-function dirty() { return !!(draft.score || draft.did || draft.text.trim() || draft.reflection.trim()); }
+function newDraft() { return { day: dayName(), score: 0, did: null, text: '', reflection: '', question: '', id: '', edit: null }; }
+// While editing, the boxes hold today's whole entry, not just additions.
+function lines() {
+  const out = draft.text.split('\n').map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean), r = draft.reflection.replace(/\s+/g, ' ').trim();
+  return r ? [...out, draft.question + ' ' + r] : out;
+}
+function dirty() { return draft.edit ? !!(draft.score || draft.did || JSON.stringify(lines()) !== draft.edit.base) : !!(draft.score || draft.did || draft.text.trim() || draft.reflection.trim()); }
 function keep() { draft.id = ''; store.set('draft', draft); paint(); }
 function today() { return data && data.today === dayName() ? data : { score: 0, did: [], items: [] }; }
 
@@ -231,6 +238,7 @@ function paint() {
   const mark = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
   [...$('scores').children].forEach((b, i) => mark(b, i + 1 === score));
   [...$('habits').children].forEach((b, i) => mark(b, did.includes(HABITS[i])));
+  $('cancel').hidden = !editing;
   $('save').disabled = saving || !dirty();
 }
 
@@ -277,6 +285,7 @@ function render() {
 }
 
 const REASONS = {
+  'changed': 'Your Google Doc changed since you started editing. Copy anything you need, tap Cancel, then try again.',
   'wrong-secret': 'The secret phrase doesn’t match the one in the script. Check it in Settings (⚙︎).',
   'set-secret': 'The script still needs its secret phrase: 12 or more characters, then deploy a new version.'
 };
@@ -310,7 +319,8 @@ $('entry').addEventListener('submit', async e => {
   parts.forEach(x => x.disabled = true);
   $('save').textContent = 'Saving…'; say('');
   try {
-    await call({ action: 'save', id: draft.id, score: draft.score, did: draft.did, text: draft.text, reflection: draft.reflection, question: draft.question });
+    await call({ action: 'save', id: draft.id, score: draft.score, did: draft.did,
+      ...(draft.edit ? { items: lines(), was: draft.edit.was } : { text: draft.text, reflection: draft.reflection, question: draft.question }) });
     draft = newDraft(); store.set('draft', draft);
     $('text').value = $('reflect').value = '';
     editing = false;
@@ -345,7 +355,21 @@ $('setForm').addEventListener('submit', e => {
   load();
 });
 
-$('more').onclick = () => { editing = true; say(''); render(); };
+$('more').onclick = () => {
+  editing = true; say('');
+  if (data.canEdit) {
+    const was = today().items, q = REFLECTIONS.find(q => was.some(t => t.startsWith(q + ' ')));
+    const at = q ? was.findIndex(t => t.startsWith(q + ' ')) : -1;
+    draft = newDraft();
+    draft.text = was.filter((t, i) => i !== at).join('\n');
+    if (q) { draft.question = q; draft.reflection = was[at].slice(q.length + 1); }
+    draft.edit = { was, base: JSON.stringify(lines()) };
+    store.set('draft', draft);
+  } else say('You can add here. To change what you wrote, update the script first.');
+  show();
+};
+$('cancel').onclick = () => { editing = false; draft = newDraft(); store.set('draft', draft); say(''); show(); load(); };
+function show() { $('text').value = draft.text; $('reflect').value = draft.reflection; render(); }
 $('text').oninput = () => { draft.text = $('text').value; keep(); grow(); };
 $('reflect').oninput = () => { draft.reflection = $('reflect').value; draft.question = $('q2').textContent; keep(); grow(); };
 WORDS.forEach((w, i) => {
@@ -364,9 +388,9 @@ HABITS.forEach(h => {
 // Unsaved writing carries over to a new day. An unsaved score or ticks don't.
 function start() {
   draft = draft || store.get('draft', null) || newDraft();
-  if (draft.day !== dayName()) { draft = { ...draft, day: dayName(), score: 0, did: null, id: '' }; editing = false; store.set('draft', draft); }
-  $('text').value = draft.text; $('reflect').value = draft.reflection;
-  render(); load();
+  if (draft.day !== dayName()) { draft = { ...draft, day: dayName(), score: 0, did: null, id: '' }; if (draft.edit) draft = newDraft(); editing = false; store.set('draft', draft); }
+  if (draft.edit) { editing = dirty(); if (!editing) draft = newDraft(); }
+  show(); load();
 }
 document.addEventListener('visibilitychange', () => { if (document.hidden) return; peek = null; paintSky(); if (!saving) start(); });
 start();

@@ -78,6 +78,13 @@
   li{padding:5px 0;overflow-wrap:anywhere}
   #done ul{margin-top:12px}
   .link{min-height:44px;margin:4px 0 -10px;color:var(--accent);font-weight:600;font-size:15px}
+  .pic{display:block;width:100%;max-height:420px;object-fit:cover;border-radius:16px}
+  #done .pic{margin-top:14px}
+  #past .pic{margin-bottom:8px}
+  #photoBox .q{margin-top:20px}
+  #photoBox .pic{max-height:240px;margin-bottom:8px}
+  .chips{display:flex;gap:8px}
+  .chips button{min-height:44px;padding:0 15px;border-radius:999px;background:var(--chip);border:1px solid var(--chip-line);font-size:15px}
   #cancel{display:block;margin:6px auto -8px;padding:0 16px}
   .card{background:var(--card);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,60,45,.08)}
   h2{margin:0 0 10px;color:var(--muted);font-size:15px;font-weight:600}
@@ -105,6 +112,7 @@
 
 <section class="hero" id="done" hidden>
   <div class="big"><span id="doneFace"></span><p><span id="doneWord"></span><small id="doneDid"></small></p></div>
+  <img class="pic" id="donePic" alt="Today’s photo" hidden>
   <ul id="doneItems"></ul>
   <button class="link" id="more">Add or change</button>
   <p class="msg" id="doneMsg" role="status"></p>
@@ -119,6 +127,12 @@
   <textarea id="text" rows="3" placeholder="One thing per line"></textarea>
   <label class="q" for="reflect" id="q2"></label>
   <textarea id="reflect" rows="1" placeholder="Optional"></textarea>
+  <div id="photoBox" hidden>
+    <span class="q" id="qp">Photo of the day</span>
+    <img class="pic" id="pic" alt="The photo for today" hidden>
+    <div class="chips"><button type="button" id="addPhoto">Add a photo</button><button type="button" id="dropPhoto" hidden>Remove</button></div>
+    <input type="file" id="file" accept="image/*" hidden aria-labelledby="qp">
+  </div>
   <button class="main" id="save">Save</button>
   <button class="link" type="button" id="cancel" hidden>Cancel</button>
   <p class="msg" id="msg" role="status"></p>
@@ -130,7 +144,7 @@
   <p class="ends"><span>13 days ago</span><span>Today</span></p>
   <div id="rows"></div>
 </section>
-<section class="card" id="past" hidden><h2 id="pastDay"></h2><ul id="pastItems"></ul></section>
+<section class="card" id="past" hidden><h2 id="pastDay"></h2><img class="pic" id="pastPic" alt="Photo from that day" hidden><ul id="pastItems"></ul></section>
 <footer id="foot" hidden><span id="count"></span><a id="doc" target="_blank" rel="noopener">Open the Google Doc</a></footer>
 
 <dialog id="settings"><form method="dialog" id="setForm">
@@ -211,6 +225,8 @@ paintSky();
 
 let data = store.get('data', null);       // last reply from the script
 let draft = null;                         // what you've entered but not saved
+let photo = store.get('draftPhoto', null);   // null: unchanged, '': take it out, else a new picture
+let photos = store.get('photos', {});     // pictures already fetched, by their id
 let editing = false, saving = false;
 
 function newDraft() { return { day: dayName(), score: 0, did: null, text: '', reflection: '', question: '', id: '', edit: null }; }
@@ -219,9 +235,10 @@ function lines() {
   const out = draft.text.split('\n').map(t => t.replace(/\s+/g, ' ').trim()).filter(Boolean), r = draft.reflection.replace(/\s+/g, ' ').trim();
   return r ? [...out, draft.question + ' ' + r] : out;
 }
-function dirty() { return draft.edit ? !!(draft.score || draft.did || JSON.stringify(lines()) !== draft.edit.base) : !!(draft.score || draft.did || draft.text.trim() || draft.reflection.trim()); }
+function setPhoto(p) { photo = p; store.set('draftPhoto', p); }
+function dirty() { return photo !== null || (draft.edit ? !!(draft.score || draft.did || JSON.stringify(lines()) !== draft.edit.base) : !!(draft.score || draft.did || draft.text.trim() || draft.reflection.trim())); }
 function keep() { draft.id = ''; store.set('draft', draft); paint(); }
-function today() { return data && data.today === dayName() ? data : { score: 0, did: [], items: [] }; }
+function today() { return data && data.today === dayName() ? data : { score: 0, did: [], items: [], photo: '' }; }
 
 function fill(ul, items) {
   ul.replaceChildren(...items.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
@@ -238,12 +255,17 @@ function paint() {
   const mark = (b, on) => { b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); };
   [...$('scores').children].forEach((b, i) => mark(b, i + 1 === score));
   [...$('habits').children].forEach((b, i) => mark(b, did.includes(HABITS[i])));
+  const src = photo === null ? photos[t.photo] : photo, has = photo === null ? !!t.photo : !!photo;
+  $('photoBox').hidden = !(data && data.canPhoto);
+  $('pic').hidden = !src; if (src) $('pic').src = src;
+  $('addPhoto').textContent = has ? 'Change photo' : 'Add a photo';
+  $('dropPhoto').hidden = !has;
   $('cancel').hidden = !editing;
   $('save').disabled = saving || !dirty();
 }
 
 function render() {
-  const t = today(), logged = !!(t.score || t.did.length || t.items.length) && !editing && !dirty();
+  const t = today(), logged = !!(t.score || t.did.length || t.items.length || t.photo) && !editing && !dirty();
   $('date').textContent = journalDate().toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' });
   $('done').hidden = !logged;
   $('entry').hidden = logged;
@@ -255,6 +277,7 @@ function render() {
     $('doneWord').textContent = t.score ? WORDS[t.score - 1] : 'Today';
     $('doneDid').textContent = t.did.join(' · ');
     fill($('doneItems'), t.items);
+    picture('donePic', t.photo);
   }
   paint();
   grow();
@@ -278,7 +301,7 @@ function render() {
     return [name, dots];
   }));
   $('past').hidden = !data.past;
-  if (data.past) { $('pastDay').textContent = 'From ' + data.past.day; fill($('pastItems'), data.past.items); }
+  if (data.past) { $('pastDay').textContent = 'From ' + data.past.day; fill($('pastItems'), data.past.items); picture('pastPic', data.past.photo); }
   $('foot').hidden = false;
   $('count').textContent = plural(data.count) + ' so far';
   if (/^https:\/\/docs\.google\.com\//.test(data.url)) $('doc').href = data.url;
@@ -289,7 +312,41 @@ const REASONS = {
   'wrong-secret': 'The secret phrase doesn’t match the one in the script. Check it in Settings (⚙︎).',
   'set-secret': 'The script still needs its secret phrase: 12 or more characters, then deploy a new version.'
 };
-async function call(body) {
+function picture(id, key) {
+  const src = photos[key];
+  $(id).hidden = !src;
+  if (src) $(id).src = src;
+}
+// Fetch only the pictures on screen, and keep them so the next open is instant.
+async function loadPhotos() {
+  const want = [[data.photo, data.today], data.past ? [data.past.photo, data.past.day] : []].filter(w => w[0]);
+  photos = Object.fromEntries(want.filter(w => photos[w[0]]).map(w => [w[0], photos[w[0]]]));
+  store.set('photos', photos);
+  for (const [key, day] of want) {
+    if (photos[key]) continue;
+    try {
+      const j = await request({ action: 'photo', day });
+      if (/^data:image\//.test(j.photo || '')) { photos[key] = j.photo; store.set('photos', photos); if (!saving) render(); }
+    } catch {}
+  }
+}
+// Shrink to a sensible size. This also drops hidden details such as location.
+function shrink(file) {
+  return new Promise((ok, no) => {
+    const img = new Image(), url = URL.createObjectURL(file);
+    img.onerror = () => { URL.revokeObjectURL(url); no(); };
+    img.onload = () => {
+      const k = Math.min(1, 1200 / Math.max(img.naturalWidth, img.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(img.naturalWidth * k); c.height = Math.round(img.naturalHeight * k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url);
+      ok(c.toDataURL('image/jpeg', 0.8));
+    };
+    img.src = url;
+  });
+}
+
+async function request(body) {
   const cfg = store.get('cfg', {});
   let j;
   try {
@@ -297,7 +354,10 @@ async function call(body) {
     j = await res.json();
   } catch { throw new Error('Couldn’t reach your journal. Check your signal, and that the script’s access is set to Anyone.'); }
   if (!j.ok) throw new Error(REASONS[j.error] || j.error || 'Something went wrong.');
-  data = j;
+  return j;
+}
+async function call(body) {
+  data = await request(body);
   store.set('data', data);
 }
 
@@ -305,7 +365,7 @@ async function load() {
   const cfg = store.get('cfg', {});
   if (!cfg.url || !cfg.key) { openSettings(); return; }
   if (saving) return;
-  try { await call({ action: 'load' }); if (!saving) { say(''); render(); } }
+  try { await call({ action: 'load' }); if (!saving) { say(''); render(); } loadPhotos(); }
   catch (e) { if (!saving) say(e.message, true); }
 }
 
@@ -320,7 +380,11 @@ $('entry').addEventListener('submit', async e => {
   $('save').textContent = 'Saving…'; say('');
   try {
     await call({ action: 'save', id: draft.id, score: draft.score, did: draft.did,
+      ...(photo !== null && { photo: photo.split(',')[1] || '' }),
       ...(draft.edit ? { items: lines(), was: draft.edit.was } : { text: draft.text, reflection: draft.reflection, question: draft.question }) });
+    if (photo) photos[data.photo] = photo;
+    setPhoto(null);
+    loadPhotos();
     draft = newDraft(); store.set('draft', draft);
     $('text').value = $('reflect').value = '';
     editing = false;
@@ -368,8 +432,16 @@ $('more').onclick = () => {
   } else say('You can add here. To change what you wrote, update the script first.');
   show();
 };
-$('cancel').onclick = () => { editing = false; draft = newDraft(); store.set('draft', draft); say(''); show(); load(); };
+$('cancel').onclick = () => { editing = false; setPhoto(null); draft = newDraft(); store.set('draft', draft); say(''); show(); load(); };
 function show() { $('text').value = draft.text; $('reflect').value = draft.reflection; render(); }
+$('addPhoto').onclick = () => $('file').click();
+$('dropPhoto').onclick = () => { setPhoto(today().photo ? '' : null); keep(); };
+$('file').onchange = async () => {
+  const f = $('file').files[0];
+  $('file').value = '';
+  if (!f) return;
+  try { setPhoto(await shrink(f)); say(''); keep(); } catch { say('That photo couldn’t be opened. Try another one.', true); }
+};
 $('text').oninput = () => { draft.text = $('text').value; keep(); grow(); };
 $('reflect').oninput = () => { draft.reflection = $('reflect').value; draft.question = $('q2').textContent; keep(); grow(); };
 WORDS.forEach((w, i) => {
@@ -388,7 +460,7 @@ HABITS.forEach(h => {
 // Unsaved writing carries over to a new day. An unsaved score or ticks don't.
 function start() {
   draft = draft || store.get('draft', null) || newDraft();
-  if (draft.day !== dayName()) { draft = { ...draft, day: dayName(), score: 0, did: null, id: '' }; if (draft.edit) draft = newDraft(); editing = false; store.set('draft', draft); }
+  if (draft.day !== dayName()) { draft = { ...draft, day: dayName(), score: 0, did: null, id: '' }; if (draft.edit) { draft = newDraft(); setPhoto(null); } if (photo === '') setPhoto(null); editing = false; store.set('draft', draft); }
   if (draft.edit) { editing = dirty(); if (!editing) draft = newDraft(); }
   show(); load();
 }

@@ -323,10 +323,13 @@ $('entry').addEventListener('submit', async e => {
 });
 
 function openSettings() {
-  const c = store.get('cfg', {});
+  if ($('settings').open) return;
+  // Half-finished entries are kept, so you can leave to copy something.
+  const c = { ...store.get('cfg', {}), ...store.get('cfgDraft', {}) };
   $('sUrl').value = c.url || ''; $('sKey').value = c.key || ''; $('setMsg').textContent = '';
-  if (!$('settings').open) $('settings').showModal();
+  $('settings').showModal();
 }
+$('sUrl').oninput = $('sKey').oninput = () => store.set('cfgDraft', { url: $('sUrl').value, key: $('sKey').value });
 $('gear').onclick = openSettings;
 $('setForm').addEventListener('submit', e => {
   const url = $('sUrl').value.trim(), key = $('sKey').value.trim();
@@ -336,6 +339,7 @@ $('setForm').addEventListener('submit', e => {
     return;
   }
   store.set('cfg', { url, key });
+  store.set('cfgDraft', {});
   say('Connecting…');
   load();
 });
